@@ -1,6 +1,6 @@
-# Optima RL — Hold-or-Not-Hold Reinforcement Learning
+# Optima RL - Hold-or-Not-Hold Reinforcement Learning
 
-> _"To hold or not to hold?"_ — Malladi et al., AAMAS 2021
+> _"To hold or not to hold?"_ - Malladi et al., AAMAS 2021
 
 A three-phase study that adapts the **Hold-or-Not-Hold (HNH)** decision problem across progressively complex operational domains, training custom RL agents (A2C, DQN, AC, DDPG) to minimise delay propagation and improve system-wide throughput.
 
@@ -10,11 +10,11 @@ A three-phase study that adapts the **Hold-or-Not-Hold (HNH)** decision problem 
 
 1. [Project Overview](#1-project-overview)
 2. [Repository Layout](#2-repository-layout)
-3. [Quick Start — One Command](#3-quick-start--one-command)
+3. [Quick Start - One Command](#3-quick-start--one-command)
 4. [Manual Setup](#4-manual-setup)
-5. [Phase 1 — Airline Network](#5-phase-1--airline-network)
-6. [Phase 2 — Logistics Cross-Docking](#6-phase-2--logistics-cross-docking)
-7. [Phase 3 — Cloud DAG Scheduling](#7-phase-3--cloud-dag-scheduling)
+5. [Phase 1 - Airline Network](#5-phase-1--airline-network)
+6. [Phase 2 - Logistics Cross-Docking](#6-phase-2--logistics-cross-docking)
+7. [Phase 3 - Cloud DAG Scheduling](#7-phase-3--cloud-dag-scheduling)
 8. [Algorithms &amp; Hyperparameters](#8-algorithms--hyperparameters)
 9. [Outputs &amp; Artefacts](#9-outputs--artefacts)
 10. [Reference](#10-reference)
@@ -23,7 +23,7 @@ A three-phase study that adapts the **Hold-or-Not-Hold (HNH)** decision problem 
 
 ## 1. Project Overview
 
-Complex interconnected networks — passenger airlines, freight hubs, cloud clusters — share a common challenge: upstream delays propagate and cascade. At every decision point, an operator must choose between **holding** (waiting for late transfers at a cost to the current schedule) or **not holding** (departing on time and accepting missed connections).
+Complex interconnected networks - passenger airlines, freight hubs, cloud clusters - share a common challenge: upstream delays propagate and cascade. At every decision point, an operator must choose between **holding** (waiting for late transfers at a cost to the current schedule) or **not holding** (departing on time and accepting missed connections).
 
 This project formalises that trade-off as an RL problem across three domains:
 
@@ -103,17 +103,17 @@ Optima_RL/
 
 ---
 
-## 3. Quick Start — One Command
+## 3. Quick Start - One Command
 
 > **For evaluators and anyone on Ubuntu 22.04 (including Docker)**
 
-### Option A — Docker (recommended for a clean, reproducible environment)
+### Option A - Docker (recommended for a clean, reproducible environment)
 
 ```bash
 # 1. Pull the Ubuntu 22.04 image
 docker pull ubuntu:22.04
 
-# 2. Clone the repository (outside the container, or inside — both work)
+# 2. Clone the repository (outside the container, or inside - both work)
 git clone https://github.com/Ynehra24/Optima_RL.git
 
 # 3. Run a container, mounting the repo and dropping into bash
@@ -128,7 +128,7 @@ That single `bash run.sh` handles **everything**: system packages, virtual envir
 
 ---
 
-### Option B — Native Ubuntu 22.04
+### Option B - Native Ubuntu 22.04
 
 ```bash
 # 1. Clone the repository
@@ -210,7 +210,7 @@ If you prefer to run phases individually (e.g., on Windows, macOS, or an existin
 | ----------- | --------------------------------- |
 | Python      | ≥ 3.10                            |
 | pip         | ≥ 23                              |
-| libpcap     | (Linux/macOS — needed by `scapy`) |
+| libpcap     | (Linux/macOS - needed by `scapy`) |
 
 On Ubuntu/Debian:
 
@@ -247,7 +247,7 @@ python -c "import numpy, matplotlib, gymnasium, pandas, scapy; print('All depend
 
 ---
 
-## 5. Phase 1 — Airline Network
+## 5. Phase 1 - Airline Network
 
 Simulates an airline network with passenger connections. The RL agent decides, at each flight's scheduled departure, whether to hold for delayed inbound transfer passengers.
 
@@ -304,7 +304,7 @@ phase-1/algoImplementation/results/
 
 ---
 
-## 6. Phase 2 — Logistics Cross-Docking
+## 6. Phase 2 - Logistics Cross-Docking
 
 Adapts HNH to freight hubs. A truck at a cross-docking facility must decide whether to wait for late inbound cargo or depart on schedule. The full 10-hub cascading network (`--multi-hub`) is the recommended evaluation mode. **Miss Rate** (missed cargo transfers) is the primary KPI; **SLA%** (departures within 45 min of schedule) is the secondary trade-off metric.
 
@@ -321,10 +321,10 @@ Adapts HNH to freight hubs. A truck at a cross-docking facility must decide whet
 ### Run
 
 ```bash
-# Train all agents — 10-hub cascading network (recommended)
+# Train all agents - 10-hub cascading network (recommended)
 python -X utf8 phase-2/algoImplementation/train.py --multi-hub
 
-# Train all agents — single-hub mode
+# Train all agents - single-hub mode
 python -X utf8 phase-2/algoImplementation/train.py
 
 # Train a single agent
@@ -363,7 +363,7 @@ phase-2/algoImplementation/results/
 
 ---
 
-## 7. Phase 3 — Cloud DAG Scheduling
+## 7. Phase 3 - Cloud DAG Scheduling
 
 Adapts HNH to cloud task scheduling. The agent decides whether to delay a downstream DAG task that is waiting on a struggling upstream dependency, or proceed and risk pipeline stalls and evictions. Calibrated against real Alibaba and Google Borg cluster traces.
 
@@ -390,7 +390,7 @@ Adapts HNH to cloud task scheduling. The agent decides whether to delay a downst
 ### Run
 
 ```bash
-# Train all agents — standard preset (recommended)
+# Train all agents - standard preset (recommended)
 python3 phase-3/algoImplementation/train.py --preset standard
 
 # Quick smoke test (~1 min)
@@ -449,7 +449,7 @@ phase-3/algoImplementation/training_logs/
 
 ## 8. Algorithms & Hyperparameters
 
-All agents are implemented from scratch using pure NumPy — no deep-learning framework dependency.
+All agents are implemented from scratch using pure NumPy - no deep-learning framework dependency.
 
 | Agent    | Type                      | Key Architecture                                |
 | -------- | ------------------------- | ----------------------------------------------- |
@@ -469,7 +469,7 @@ All agents are implemented from scratch using pure NumPy — no deep-learning fr
 | Cargo/passenger weight `alpha` | 0.75    | 0.50      | 0.50      |
 | Local/global weight `beta`     | 0.75    | 0.75      | 0.75      |
 | DQN epsilon decay steps        | 5000    | 5000      | 4000      |
-| DDPG OU noise sigma            | 0.05    | 0.15      | —         |
+| DDPG OU noise sigma            | 0.05    | 0.15      | -         |
 | Random seed                    | 42      | 42        | 42        |
 
 > **Phase 2** uses `lr=0.0003`, `gamma=0.9`, hidden layers `[128, 128]`, and dense action shaping in the reward function.
@@ -520,7 +520,7 @@ results/
 ## 10. Reference
 
 Malladi, T., Murugappan, K., Sudarsanam, D., Suriyanarayanan, R., & Vasan, A. (2021).
-_To hold or not to hold? — Reducing Passenger Missed Connections in Airlines using Reinforcement Learning._
+_To hold or not to hold? - Reducing Passenger Missed Connections in Airlines using Reinforcement Learning._
 **AAMAS 2021**, 862–870.
 
 ---
